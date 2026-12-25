@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <radialGradient id="bgKey" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#FFF7FA"/>
+      <stop offset="100%" stop-color="#FFDCE7"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bgKey)"/>
+  <ellipse cx="225" cy="465" rx="80" ry="16" fill="#E89CB4" opacity="0.3"/>
+  <ellipse cx="385" cy="465" rx="80" ry="16" fill="#E89CB4" opacity="0.3"/>
+  <!-- Left Keychain: Strawberry -->
+  <circle cx="225" cy="145" r="24" fill="none" stroke="#D9A84E" stroke-width="8"/>
+  <line x1="225" y1="169" x2="225" y2="215" stroke="#D9A84E" stroke-width="6"/>
+  <path d="M165 265 C165 215, 285 215, 285 265 C285 335, 245 415, 225 415 C205 415, 165 335, 165 265 Z" fill="#FF8FAB" stroke="#E75480" stroke-width="4"/>
+  <!-- Strawberry Leaves -->
+  <path d="M180 232 Q225 198 270 232 Q245 250 225 238 Q205 250 180 232 Z" fill="#95D5B2" stroke="#52B788" stroke-width="3"/>
+  <!-- Strawberry Seeds -->
+  <circle cx="205" cy="278" r="4" fill="#FFF0F5"/>
+  <circle cx="245" cy="278" r="4" fill="#FFF0F5"/>
+  <circle cx="225" cy="312" r="4" fill="#FFF0F5"/>
+  <circle cx="202" cy="342" r="4" fill="#FFF0F5"/>
+  <circle cx="248" cy="342" r="4" fill="#FFF0F5"/>
+  <circle cx="225" cy="374" r="4" fill="#FFF0F5"/>
+  <!-- Right Keychain: Heart -->
+  <circle cx="385" cy="155" r="24" fill="none" stroke="#D9A84E" stroke-width="8"/>
+  <line x1="385" y1="179" x2="385" y2="230" stroke="#D9A84E" stroke-width="6"/>
+  <path d="M385 405 C385 405, 310 345, 310 285 C310 245, 345 230, 385 262 C425 230, 460 245, 460 285 C460 345, 385 405, 385 405 Z" fill="#FFB3C6" stroke="#E75480" stroke-width="4"/>
+  <!-- Cute Face on Heart -->
+  <circle cx="362" cy="300" r="6" fill="#3D2831"/>
+  <circle cx="408" cy="300" r="6" fill="#3D2831"/>
+  <path d="M376 315 Q385 324 394 315" fill="none" stroke="#3D2831" stroke-width="3" stroke-linecap="round"/>
+</svg>
