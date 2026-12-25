@@ -36,10 +36,58 @@ export default function AdminCmsModal({
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
-  const [contactForm, setContactForm] = useState(contactConfig);
+  const [contactForm, setContactForm] = useState(() => ({
+    ...contactConfig,
+    whatsappList: contactConfig.whatsappList?.length
+      ? contactConfig.whatsappList
+      : [
+          {
+            id: 'wa-1',
+            label: 'Admin Utama',
+            number: contactConfig.whatsappNumber || '6281234567890',
+            display: contactConfig.displayPhone || '+62 812-3456-7890'
+          }
+        ],
+    instagramList: contactConfig.instagramList?.length
+      ? contactConfig.instagramList
+      : [
+          {
+            id: 'ig-1',
+            label: 'Official Instagram',
+            handle: contactConfig.instagram || '@zakyyacrochet',
+            url:
+              contactConfig.instagramUrl ||
+              `https://instagram.com/${(contactConfig.instagram || 'zakyyacrochet').replace(/^@/, '')}`
+          }
+        ]
+  }));
 
   useEffect(() => {
-    setContactForm(contactConfig);
+    setContactForm({
+      ...contactConfig,
+      whatsappList: contactConfig.whatsappList?.length
+        ? contactConfig.whatsappList
+        : [
+            {
+              id: 'wa-1',
+              label: 'Admin Utama',
+              number: contactConfig.whatsappNumber || '6281234567890',
+              display: contactConfig.displayPhone || '+62 812-3456-7890'
+            }
+          ],
+      instagramList: contactConfig.instagramList?.length
+        ? contactConfig.instagramList
+        : [
+            {
+              id: 'ig-1',
+              label: 'Official Instagram',
+              handle: contactConfig.instagram || '@zakyyacrochet',
+              url:
+                contactConfig.instagramUrl ||
+                `https://instagram.com/${(contactConfig.instagram || 'zakyyacrochet').replace(/^@/, '')}`
+            }
+          ]
+    });
   }, [contactConfig]);
 
   useEffect(() => {
@@ -121,16 +169,120 @@ export default function AdminCmsModal({
     onNotify(editingId ? 'Produk diperbarui!' : 'Produk baru ditambahkan!');
   };
 
+  const handleAddWhatsapp = () => {
+    setContactForm((prev) => ({
+      ...prev,
+      whatsappList: [
+        ...prev.whatsappList,
+        {
+          id: `wa-${Date.now()}`,
+          label: `Admin ${prev.whatsappList.length + 1}`,
+          number: '',
+          display: ''
+        }
+      ]
+    }));
+  };
+
+  const handleUpdateWhatsappItem = (id, field, value) => {
+    setContactForm((prev) => ({
+      ...prev,
+      whatsappList: prev.whatsappList.map((item) =>
+        item.id === id ? { ...item, [field]: value } : item
+      )
+    }));
+  };
+
+  const handleRemoveWhatsapp = (id) => {
+    setContactForm((prev) => ({
+      ...prev,
+      whatsappList: prev.whatsappList.filter((item) => item.id !== id)
+    }));
+  };
+
+  const handleAddInstagram = () => {
+    setContactForm((prev) => ({
+      ...prev,
+      instagramList: [
+        ...prev.instagramList,
+        {
+          id: `ig-${Date.now()}`,
+          label: `Instagram ${prev.instagramList.length + 1}`,
+          handle: '@',
+          url: ''
+        }
+      ]
+    }));
+  };
+
+  const handleUpdateInstagramItem = (id, field, value) => {
+    setContactForm((prev) => ({
+      ...prev,
+      instagramList: prev.instagramList.map((item) => {
+        if (item.id !== id) return item;
+        const updated = { ...item, [field]: value };
+        if (field === 'handle' && (!item.url || item.url.startsWith('https://instagram.com/'))) {
+          const clean = value.trim().replace(/^@/, '');
+          updated.url = clean ? `https://instagram.com/${clean}` : '';
+        }
+        return updated;
+      })
+    }));
+  };
+
+  const handleRemoveInstagram = (id) => {
+    setContactForm((prev) => ({
+      ...prev,
+      instagramList: prev.instagramList.filter((item) => item.id !== id)
+    }));
+  };
+
   const handleContactSubmit = (e) => {
     e.preventDefault();
-    const cleanWa = contactForm.whatsappNumber.replace(/\D/g, '');
+    const normalizedWaList = contactForm.whatsappList
+      .map((item) => {
+        const cleanNum = item.number.replace(/\D/g, '');
+        return {
+          ...item,
+          number: cleanNum,
+          display: item.display.trim() || (cleanNum ? `+${cleanNum}` : '')
+        };
+      })
+      .filter((item) => item.number);
+
+    const normalizedIgList = contactForm.instagramList
+      .map((item) => {
+        const cleanHandle = item.handle.trim();
+        const username = cleanHandle.replace(/^@/, '');
+        return {
+          ...item,
+          handle: cleanHandle.startsWith('@') ? cleanHandle : `@${cleanHandle}`,
+          url: item.url.trim() || (username ? `https://instagram.com/${username}` : '')
+        };
+      })
+      .filter((item) => item.handle && item.handle !== '@');
+
+    const primaryWa = normalizedWaList[0] || {
+      number: '6281234567890',
+      display: '+62 812-3456-7890'
+    };
+    const primaryIg = normalizedIgList[0] || {
+      handle: '@zakyyacrochet',
+      url: 'https://instagram.com/zakyyacrochet'
+    };
+
     const updated = {
       ...contactForm,
-      whatsappNumber: cleanWa,
-      telHref: `tel:+${cleanWa}`
+      whatsappNumber: primaryWa.number,
+      displayPhone: primaryWa.display,
+      telHref: `tel:+${primaryWa.number}`,
+      instagram: primaryIg.handle,
+      instagramUrl: primaryIg.url,
+      whatsappList: normalizedWaList.length ? normalizedWaList : [primaryWa],
+      instagramList: normalizedIgList.length ? normalizedIgList : [primaryIg]
     };
     onUpdateContact(updated);
-    onNotify('Info kontak diperbarui! Klik "Simpan ke Code" untuk menyimpan permanen.');
+    onNotify('Info kontak WA & IG diperbarui! Klik "Simpan ke Code" untuk menyimpan permanen.');
   };
 
   const handleSaveToCode = async () => {
@@ -379,44 +531,91 @@ export default function AdminCmsModal({
                 />
               </div>
               <div className="cms-field">
-                <label htmlFor="cmsWa">Nomor WhatsApp (tanpa +, contoh: 6281234567890)</label>
+                <label htmlFor="cmsHours">Jam Operasional</label>
                 <input
-                  id="cmsWa"
-                  required
-                  value={contactForm.whatsappNumber}
-                  onChange={(e) =>
-                    setContactForm({ ...contactForm, whatsappNumber: e.target.value })
-                  }
-                />
-              </div>
-              <div className="cms-field">
-                <label htmlFor="cmsDisplayPhone">Nomor Tampilan</label>
-                <input
-                  id="cmsDisplayPhone"
-                  required
-                  value={contactForm.displayPhone}
-                  onChange={(e) =>
-                    setContactForm({ ...contactForm, displayPhone: e.target.value })
-                  }
-                />
-              </div>
-              <div className="cms-field">
-                <label htmlFor="cmsIg">Instagram</label>
-                <input
-                  id="cmsIg"
-                  value={contactForm.instagram}
-                  onChange={(e) => setContactForm({ ...contactForm, instagram: e.target.value })}
+                  id="cmsHours"
+                  value={contactForm.hours}
+                  onChange={(e) => setContactForm({ ...contactForm, hours: e.target.value })}
                 />
               </div>
             </div>
-            <div className="cms-field">
-              <label htmlFor="cmsHours">Jam Operasional</label>
-              <input
-                id="cmsHours"
-                value={contactForm.hours}
-                onChange={(e) => setContactForm({ ...contactForm, hours: e.target.value })}
-              />
+
+            <div className="cms-subblock">
+              <div className="cms-subblock-head">
+                <h4>Daftar Nomor WhatsApp</h4>
+                <button type="button" className="copy-btn" onClick={handleAddWhatsapp}>
+                  + Tambah Nomor WA
+                </button>
+              </div>
+              {contactForm.whatsappList.map((item) => (
+                <div key={item.id} className="cms-repeat-row">
+                  <input
+                    value={item.label}
+                    onChange={(e) => handleUpdateWhatsappItem(item.id, 'label', e.target.value)}
+                    placeholder="Label (misal: Admin 1)"
+                  />
+                  <input
+                    value={item.number}
+                    onChange={(e) => handleUpdateWhatsappItem(item.id, 'number', e.target.value)}
+                    placeholder="No WA (6281234567890)"
+                    required
+                  />
+                  <input
+                    value={item.display}
+                    onChange={(e) => handleUpdateWhatsappItem(item.id, 'display', e.target.value)}
+                    placeholder="Tampilan (+62 812-3456-7890)"
+                  />
+                  {contactForm.whatsappList.length > 1 && (
+                    <button
+                      type="button"
+                      className="copy-btn cms-delete-btn"
+                      onClick={() => handleRemoveWhatsapp(item.id)}
+                    >
+                      Hapus
+                    </button>
+                  )}
+                </div>
+              ))}
             </div>
+
+            <div className="cms-subblock">
+              <div className="cms-subblock-head">
+                <h4>Daftar Akun Instagram</h4>
+                <button type="button" className="copy-btn" onClick={handleAddInstagram}>
+                  + Tambah Instagram
+                </button>
+              </div>
+              {contactForm.instagramList.map((item) => (
+                <div key={item.id} className="cms-repeat-row">
+                  <input
+                    value={item.label}
+                    onChange={(e) => handleUpdateInstagramItem(item.id, 'label', e.target.value)}
+                    placeholder="Label (misal: Official)"
+                  />
+                  <input
+                    value={item.handle}
+                    onChange={(e) => handleUpdateInstagramItem(item.id, 'handle', e.target.value)}
+                    placeholder="Username (@zakyyacrochet)"
+                    required
+                  />
+                  <input
+                    value={item.url}
+                    onChange={(e) => handleUpdateInstagramItem(item.id, 'url', e.target.value)}
+                    placeholder="https://instagram.com/zakyyacrochet"
+                  />
+                  {contactForm.instagramList.length > 1 && (
+                    <button
+                      type="button"
+                      className="copy-btn cms-delete-btn"
+                      onClick={() => handleRemoveInstagram(item.id)}
+                    >
+                      Hapus
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+
             <div className="cms-form-actions">
               <button type="submit" className="btn btn-primary btn-sm">
                 Terapkan Info Kontak

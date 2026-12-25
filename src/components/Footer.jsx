@@ -12,7 +12,20 @@ export function Footer({ contactConfig, onOpenCms }) {
         </div>
         <div className="footer-contact">
           <span>
-            Hubungi: <a href={contactConfig.telHref}>{contactConfig.displayPhone}</a>
+            WA: <a href={contactConfig.telHref}>{contactConfig.displayPhone}</a>
+          </span>
+          <span>
+            IG:{' '}
+            <a
+              href={
+                contactConfig.instagramUrl ||
+                `https://instagram.com/${(contactConfig.instagram || 'zakyyacrochet').replace(/^@/, '')}`
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {contactConfig.instagram}
+            </a>
           </span>
           <button type="button" className="copy-btn cms-open-btn" onClick={onOpenCms}>
             Kelola Katalog (CMS)

@@ -7,12 +7,36 @@ import {
 } from './SoftIcons';
 
 export default function ContactSection({ contactConfig, onCopySuccess }) {
-  const handleCopyPhone = async () => {
+  const whatsappList = contactConfig.whatsappList?.length
+    ? contactConfig.whatsappList
+    : [
+        {
+          id: 'wa-1',
+          label: 'Admin Utama',
+          number: contactConfig.whatsappNumber,
+          display: contactConfig.displayPhone
+        }
+      ];
+
+  const instagramList = contactConfig.instagramList?.length
+    ? contactConfig.instagramList
+    : [
+        {
+          id: 'ig-1',
+          label: 'Official Instagram',
+          handle: contactConfig.instagram,
+          url:
+            contactConfig.instagramUrl ||
+            `https://instagram.com/${(contactConfig.instagram || 'zakyyacrochet').replace(/^@/, '')}`
+        }
+      ];
+
+  const handleCopyPhone = async (displayNumber) => {
     try {
-      await navigator.clipboard.writeText(contactConfig.displayPhone);
-      onCopySuccess(`Nomor ${contactConfig.displayPhone} berhasil disalin!`);
+      await navigator.clipboard.writeText(displayNumber);
+      onCopySuccess(`Nomor ${displayNumber} berhasil disalin!`);
     } catch {
-      onCopySuccess(`Silakan catat nomor: ${contactConfig.displayPhone}`);
+      onCopySuccess(`Silakan catat nomor: ${displayNumber}`);
     }
   };
 
@@ -39,18 +63,25 @@ export default function ContactSection({ contactConfig, onCopySuccess }) {
                 </span>
                 <div>
                   <span className="contact-label">Nomor WhatsApp / Telepon</span>
-                  <div className="phone-row">
-                    <a href={contactConfig.telHref} className="contact-value">
-                      {contactConfig.displayPhone}
-                    </a>
-                    <button
-                      type="button"
-                      className="copy-btn"
-                      title="Salin nomor telepon"
-                      onClick={handleCopyPhone}
-                    >
-                      Salin Nomor
-                    </button>
+                  <div className="contact-multi-list">
+                    {whatsappList.map((wa) => (
+                      <div key={wa.id} className="phone-row">
+                        <a href={`tel:+${wa.number}`} className="contact-value">
+                          {wa.display}
+                        </a>
+                        {whatsappList.length > 1 && (
+                          <span className="contact-subtag">{wa.label}</span>
+                        )}
+                        <button
+                          type="button"
+                          className="copy-btn"
+                          title="Salin nomor telepon"
+                          onClick={() => handleCopyPhone(wa.display)}
+                        >
+                          Salin
+                        </button>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -61,7 +92,23 @@ export default function ContactSection({ contactConfig, onCopySuccess }) {
                 </span>
                 <div>
                   <span className="contact-label">Instagram</span>
-                  <span className="contact-value">{contactConfig.instagram}</span>
+                  <div className="contact-multi-list">
+                    {instagramList.map((ig) => (
+                      <div key={ig.id} className="phone-row">
+                        <a
+                          href={ig.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="contact-value contact-link"
+                        >
+                          {ig.handle}
+                        </a>
+                        {instagramList.length > 1 && (
+                          <span className="contact-subtag">{ig.label}</span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
 

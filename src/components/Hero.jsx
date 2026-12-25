@@ -27,8 +27,18 @@ export default function Hero({ contactConfig }) {
               </a>
             </div>
             <div className="contact-chip">
-              <span className="chip-label">Custom Order:</span>
-              <span className="chip-value">Tersedia (3–7 Hari)</span>
+              <span className="chip-label">Instagram:</span>
+              <a
+                href={
+                  contactConfig.instagramUrl ||
+                  `https://instagram.com/${(contactConfig.instagram || 'zakyyacrochet').replace(/^@/, '')}`
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="chip-value"
+              >
+                {contactConfig.instagram}
+              </a>
             </div>
           </div>
         </div>

@@ -4,6 +4,23 @@ export const CONTACT_CONFIG = {
   displayPhone: '+62 812-3456-7890',
   telHref: 'tel:+6281234567890',
   instagram: '@zakyyacrochet',
+  instagramUrl: 'https://instagram.com/zakyyacrochet',
+  whatsappList: [
+    {
+      id: 'wa-1',
+      label: 'Admin Utama',
+      number: '6281234567890',
+      display: '+62 812-3456-7890'
+    }
+  ],
+  instagramList: [
+    {
+      id: 'ig-1',
+      label: 'Official Instagram',
+      handle: '@zakyyacrochet',
+      url: 'https://instagram.com/zakyyacrochet'
+    }
+  ],
   hours: 'Senin – Sabtu, 09.00 – 20.00 WIB',
   brandName: 'zakyyacrochet'
 };

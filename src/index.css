@@ -1182,3 +1182,72 @@ a {
   margin: 0 auto 16px;
   box-shadow: 0 8px 20px rgba(231, 84, 128, 0.1);
 }
+
+/* Multi WA & IG CMS Controls */
+.cms-subblock {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+  background-color: var(--bg-page);
+}
+
+.cms-subblock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.cms-subblock-head h4 {
+  margin-bottom: 0;
+  font-size: 0.96rem;
+}
+
+.cms-repeat-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1.2fr auto;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.cms-repeat-row input {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-soft);
+  font-family: inherit;
+  font-size: 0.86rem;
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+}
+
+.contact-multi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-subtag {
+  font-size: 0.75rem;
+  color: var(--pink-deep);
+  background-color: var(--bg-soft-pink);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.contact-link {
+  color: var(--pink-accent);
+}
+
+.contact-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .cms-repeat-row {
+    grid-template-columns: 1fr;
+  }
+}
